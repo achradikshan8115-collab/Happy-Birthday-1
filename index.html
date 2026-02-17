@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Somyaa</title>
+    <style>
+        :root {
+            --soft-pink: #fce4ec;
+            --deep-pink: #f06292;
+            --text-color: #5d4037;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--soft-pink);
+            color: var(--text-color);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Falling Flowers Background */
+        .flower {
+            position: absolute;
+            top: -50px;
+            color: #ff80ab;
+            font-size: 20px;
+            user-select: none;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        /* Step Container */
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(240, 98, 146, 0.2);
+            z-index: 10;
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
+
+        .step { display: none; animation: fadeIn 1s ease-in; }
+        .step.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--deep-pink); font-size: 1.8rem; }
+        p { line-height: 1.6; font-size: 1.1rem; }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: var(--deep-pink);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover { background-color: #ec407a; }
+
+        .highlight { font-weight: bold; color: #ad1457; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="step active" id="step1">
+            <h1>Hi Somyaa,</h1>
+            <p>I wanted to send you something a little different today. No pressure, just a simple wish for someone who makes the world a bit brighter.</p>
+            <button class="btn" onclick="nextStep(2)">Click here</button>
+        </div>
+
+        <div class="step" id="step2">
+            <h1>A Little Reflection...</h1>
+            <p>I’ve always noticed two things about you. Your <span class="highlight">voice</span>, which has a way of calming everything down, and your <span class="highlight">eyes</span>, which seem to see the best in things.</p>
+            <p>They’re truly rare traits.</p>
+            <button class="btn" onclick="nextStep(3)">Next</button>
+        </div>
+
+        <div class="step" id="step3">
+            <h1>February 23rd</h1>
+            <p>Happy Birthday, Somyaa! 🌸</p>
+            <p>I hope today is peaceful, kind, and exactly what you want it to be. You deserve a year as wonderful as the energy you share with others.</p>
+            <button class="btn" onclick="nextStep(4)">One last thing</button>
+        </div>
+
+        <div class="step" id="step4">
+            <h1>Keep Shining.</h1>
+            <p>That’s all. I just wanted you to know you're appreciated. Have the best day!</p>
+            <p style="font-size: 0.8rem; color: #888;">(End of message)</p>
+        </div>
+    </div>
+
+    <script>
+        // Falling Flowers Logic
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            flower.innerHTML = '🌸';
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 2 + 's';
+            flower.style.opacity = Math.random();
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 5000);
+        }
+
+        setInterval(createFlower, 300);
+
+        // Step Navigation
+        function nextStep(stepNum) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + stepNum).classList.add('active');
+        }
+    </script>
+</body>
+</html>
